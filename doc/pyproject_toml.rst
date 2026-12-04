@@ -259,6 +259,47 @@ Flit looks for the source of the package by its import name. The source may be
 located either in the directory that holds the ``pyproject.toml`` file, or in a
 ``src/`` subdirectory.
 
+Example package layouts
+~~~~~~~~~~~~~~~~~~~~~~~
+
+This example installs a ``hello-flit`` command. Start with a package next to
+``pyproject.toml``:
+
+.. code-block:: text
+
+    pyproject.toml
+    hello_flit/
+        __init__.py
+
+In ``pyproject.toml``:
+
+.. code-block:: toml
+
+    [build-system]
+    requires = ["flit_core >=3.11,<5"]
+    build-backend = "flit_core.buildapi"
+
+    [project]
+    name = "hello-flit"
+    version = "0.1.0"
+    description = "A small Flit package"
+
+    [project.scripts]
+    hello-flit = "hello_flit:main"
+
+In ``hello_flit/__init__.py``:
+
+.. code-block:: python
+
+    def main():
+        print("Hello from Flit!")
+
+To use a ``src`` layout instead, move the package to ``src/hello_flit/``.
+Leave ``pyproject.toml`` at the project root and keep the same script entry.
+The entry refers to the importable package and function, not to a file path.
+With either layout, install the example from the project root with
+``python -m pip install .`` in a virtual environment, then run ``hello-flit``.
+
 .. _pyproject_toml_sdist:
 
 Contents of distribution files
